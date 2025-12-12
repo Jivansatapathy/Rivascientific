@@ -1,0 +1,16 @@
+.partnership-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Ensure proper spacing between sections */
+.partnership-page > div {
+  position: relative;
+}
+
+/* Add visual separation between sections */
+.partnership-page > div:not(:first-child) {
+  margin-top: 0;
+}
+

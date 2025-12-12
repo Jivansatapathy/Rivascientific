@@ -1,0 +1,224 @@
+/* 1️⃣ Import Google Font, Font Awesome, and Tailwind */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+@import "tailwindcss";
+
+/* 2️⃣ Base light theme values */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  
+  /* Elementor Global Colors */
+  --e-global-color-primary: #2B4DFF;
+  --e-global-color-secondary: #0A165E;
+  --e-global-color-text: #585B6F;
+  --e-global-color-accent: #F5F6F7;
+  --e-global-color-3e199fd: #0349EF;
+  
+  /* Elementor Typography */
+  --e-global-typography-990ca8b-font-family: "Space Grotesk", sans-serif;
+  --e-global-typography-990ca8b-font-size: 17px;
+  --e-global-typography-990ca8b-font-weight: 700;
+  --e-global-typography-990ca8b-line-height: 27px;
+}
+
+/* 3️⃣ Define Tailwind theme variables inline */
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #2b4dff;
+  --color-secondary: #f97316;
+  --color-accent: #10b981;
+  --color-dark: #0f172a;
+  --color-light: #f8fafc;
+
+  /* Fonts */
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Font sizes */
+  --font-size-text: 15px;
+  --font-size-heading: 64px;
+  --font-size-subheading: 42px;
+  --font-size-card-title: 20px;
+  --font-size-large: 22px;
+  --font-size-medium: 17px;
+  --font-size-accent: 14px;
+  --font-page-title: 60px;
+  --font-item-title: 28px;
+}
+
+/* 4️⃣ Dark mode overrides - Keep white background even in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+  
+  html {
+    background-color: #ffffff !important;
+  }
+  
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* 5️⃣ Global defaults */
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: var(--color-foreground);
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-text);
+  line-height: 1.6;
+  background: #ffffff;
+  color: var(--color-foreground);
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+main {
+  background-color: #ffffff;
+  min-height: 100vh;
+}
+
+/* 6️⃣ Typography defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+/* 
+h1 { font-size: var(--font-size-heading); }
+h2 { font-size: var(--font-size-subheading); } */
+
+a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* 7️⃣ Optional Tailwind-like helpers for variable font sizes */
+.text-text        { font-size: var(--font-size-text); }
+.text-heading     { font-size: var(--font-size-heading); }
+.text-subheading  { font-size: var(--font-size-subheading); }
+.text-card-title  { font-size: var(--font-size-card-title); }
+.text-large       { font-size: var(--font-size-large); }
+.text-medium      { font-size: var(--font-size-medium); }
+.text-accent      { font-size: var(--font-size-accent); }
+.text-page-title      { font-size: var(--font-page-title); }
+.text-item-title      { font-size: var(--font-item-title); }
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: #2b4dff !important; /* your theme color */
+  background: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  background: #2b4dff;
+  color: white !important;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Remove box shadow from browser scrollbar */
+::-webkit-scrollbar {
+  box-shadow: none !important;
+}
+
+::-webkit-scrollbar-thumb {
+  box-shadow: none !important;
+}
+
+::-webkit-scrollbar-track {
+  box-shadow: none !important;
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+@keyframes ping-slow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+@keyframes grow {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+.animate-grow {
+  animation: grow 2s ease-in-out infinite;
+}
+
+@keyframes slideText {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-slide-text {
+  animation: slideText 30s linear infinite;
+  white-space: nowrap;
+  display: flex;
+  will-change: transform;
+  align-items: center;
+}
+.outline-text {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.15);
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
